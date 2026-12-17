@@ -1,0 +1,23 @@
+name: Verify
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  verify:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - run: cargo fmt --check
+      - run: cargo test --locked --all-features
+      - run: cargo check --locked --target wasm32-unknown-unknown --features web
+      - run: npm test
+      - run: node scripts/export-web.mjs target/cw-assets

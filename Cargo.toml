@@ -1,0 +1,16 @@
+[package]
+name = "morse-decoder"
+version = "0.1.0"
+edition = "2024"
+license = "GPL-3.0-or-later"
+description = "DeepCW preprocessing and CTC decoding, with an optional continuous browser decoder"
+repository = "https://github.com/aughey/morse-decoder"
+
+[features]
+default = []
+web = ["dep:wasm-bindgen", "dep:wasm-bindgen-futures", "dep:js-sys"]
+
+[target.'cfg(target_arch = "wasm32")'.dependencies]
+wasm-bindgen = { version = "0.2", optional = true }
+wasm-bindgen-futures = { version = "0.4", optional = true }
+js-sys = { version = "0.3", optional = true }

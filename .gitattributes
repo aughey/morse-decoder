@@ -1,0 +1,7 @@
+* text=auto
+*.js text eol=lf
+*.json text eol=lf
+*.onnx -text
+*.wasm -text
+vendor/cw-engine/models/deepcw.onnx.json -text
+vendor/cw-engine/vendor/ort/* -text
